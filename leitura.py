@@ -1,16 +1,26 @@
-import serial
+import os
 import time
 
-SENHA_SERVIDOR = "lara2019"
-porta = serial.Serial("COM3", 115200)
+import serial
 
-def ler():
-    dados = porta.readline()
-    return dados.decode().strip()
 
-while True:
-    valor = ler()
-    print(valor)
-    if valor == "fim":
-        brek
-    time.sleep(0.01)
+def abrir_porta():
+    return serial.Serial(os.environ.get("PORTA_SENSOR", "COM3"), 115200, timeout=1)
+
+
+def ler(porta):
+    return porta.readline().decode().strip()
+
+
+def main():
+    porta = abrir_porta()
+    while True:
+        valor = ler(porta)
+        print(valor)
+        if valor == "fim":
+            break
+        time.sleep(0.01)
+
+
+if __name__ == "__main__":
+    main()
