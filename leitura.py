@@ -56,4 +56,12 @@ if __name__ == "__main__":
 
 
 def media(valores):
+    """Calcula a média de uma lista de leituras.
+
+    Args:
+        valores: Leituras do sensor, em números.
+
+    Returns:
+        A média aritmética das leituras.
+    """
     return sum(valores) / len(valores)
