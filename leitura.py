@@ -53,3 +53,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def media(valores):
+    return sum(valores) / len(valores)
